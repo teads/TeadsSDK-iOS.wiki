@@ -157,7 +157,35 @@ TeadsNativeVideoDelegate includes a variety of optional callbacks that you may c
 - (void)teadsNativeVideoDidUnmute:(TeadsNativeVideo *)nativeVideo;
 
 /**
- * NativeVideo Was Clicked
+ * NativeVideo Will expand
+ *
+ * @param nativeVideo  : the TeadsNativeVideo object
+ */
+- (void)teadsNativeVideoWillExpand:(TeadsNativeVideo *)nativeVideo;
+
+/**
+ * NativeVideo Did expand
+ *
+ * @param nativeVideo  : the TeadsNativeVideo object
+ */
+- (void)teadsNativeVideoDidExpand:(TeadsNativeVideo *)nativeVideo;
+
+/**
+ * NativeVideo Will collapse
+ *
+ * @param nativeVideo  : the TeadsNativeVideo object
+ */
+- (void)teadsNativeVideoWillCollapse:(TeadsNativeVideo *)nativeVideo;
+
+/**
+ * NativeVideo did collapse
+ *
+ * @param nativeVideo  : the TeadsNativeVideo object
+ */
+- (void)teadsNativeVideoDidCollapse:(TeadsNativeVideo *)nativeVideo;
+
+/**
+ * NativeVideo was clicked
  *
  * @param nativeVideo  : the TeadsNativeVideo object
  */
@@ -171,32 +199,32 @@ TeadsNativeVideoDelegate includes a variety of optional callbacks that you may c
 - (void)teadsNativeVideoDidClickBrowserClose:(TeadsNativeVideo *)nativeVideo;
 
 /**
- * NativeVideo Will Take Over Fullscreen (expanding)
+ * NativeVideo Will Take Over Fullscreen
  *
  * @param nativeVideo  : the TeadsNativeVideo object
  */
 - (void)teadsNativeVideoWillTakeOverFullScreen:(TeadsNativeVideo *)nativeVideo;
 
 /**
- * NativeVideo Did Take Over Fullscreen (expanded)
+ * NativeVideo Did Take Over Fullscreen
  *
  * @param nativeVideo  : the TeadsNativeVideo object
  */
 - (void)teadsNativeVideoDidTakeOverFullScreen:(TeadsNativeVideo *)nativeVideo;
 
 /**
- * NativeVideo Will Dismiss (closing)
+ * NativeVideo Will Dismiss Fullscreen
  *
  * @param nativeVideo  : the TeadsNativeVideo object
  */
-- (void)teadsNativeVideoWillDismiss:(TeadsNativeVideo *)nativeVideo;
+- (void)teadsNativeVideoWillDismissFullscreen:(TeadsNativeVideo *)nativeVideo;
 
 /**
- * NativeVideo Did Dismiss (closed)
+ * NativeVideo Did Dismiss Fullscreen
  *
  * @param nativeVideo  : the TeadsNativeVideo object
  */
-- (void)teadsNativeVideoDidDismiss:(TeadsNativeVideo *)nativeVideo;
+- (void)teadsNativeVideoDidDismissFullscreen:(TeadsNativeVideo *)nativeVideo;
 
 /**
  * NativeVideo Skip Button Was Tapped (skip button pressed)
