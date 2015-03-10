@@ -1,12 +1,11 @@
 ###Summary
 - [Native video](#native-video)
   - [Allocate and load a native video](#allocate-and-load-a-native-video)
-  - [Deallocate a native video](#deallocate-a-native-video)
   - [Track your video ad status](#track-your-video-ad-status)
   - [Pause/resume your video ad](#pauseresume-your-video-ad)
-  - [Remove and release resources used by the ad](#remove-and-release-resources-used-by-the-ad)
 - [Interstitial (inFlow)](#interstitial-inflow)
   - [Track your inFlow ad status](#track-your-inflow-ad-status)
+- [Clean resources used by an ad](#clean-resources-used-by-an-ad)
 
 ###Native video
 
@@ -38,21 +37,6 @@ _(For implementation of all ad formats in other elements, read [[Native video|Na
 
 Depending on your application's view hierarchy, you should test the TeadsNativeVideo object status : read [Track your video ad status](#track-your-video-ad-status) to see a way to do so.
 
-####Deallocate a native video
-
-If you want to deallocate a native video and all its content, you can call `clean` method : all elements related to native video will be cleaned, and if video frame has been presented it will be removed.
-
-```objective-c 
-[self.teadsInRead clean];
-```
-
-Best way to automatically clean native video, is to call `clean` method inside `-(void)dealloc {}` of your controller :
-
-  ```objective-c
-- (void)dealloc {
-    [self.teadsInRead clean];
-}
-```
 
 ####Track your video ad status
 
@@ -108,21 +92,6 @@ Here the inRead play will resume when the view has appeared.
 }
 ```
 
-####Remove and release resources used by the ad
-
-* For a simple removal of an ad, call `clean` method from the controller : 
-
-  ```objective-c 
-[self.teadsInRead clean]
-```
-
-* If a new view (e.g. a browser), resulting from an action on the ad, has been presented, to close the new view and remove the ad video, call `cleanWithViewController:` method  from the controller :
-
-  ```objective-c 
-[self.teadsInRead cleanWithViewController:self]
-```
-
-
 ###Interstitial (inFlow)
 
 You must call `show` method only when your insterstitial is loaded.
@@ -154,5 +123,29 @@ You can use delegates methodes to track interstitial load state
 - (void)teadsInterstitialDidDismissFullScreen:(TeadsInterstitial *)interstitial {
     //has been dismissed : ad is not loaded anymore
     self.teadsInterstitialIsLoaded = NO;
+}
+```
+
+###Clean resources used by an ad
+
+If you want to deallocate a native video and all its content, you can call `clean` method : all elements related to native video will be cleaned, and if video frame has been presented it will be removed.
+
+* For a simple removal of an ad, call `clean` method from the controller : 
+
+  ```objective-c 
+[self.teadsInRead clean]
+```
+
+* If a new view (e.g. a browser), resulting from an action on the ad, has been presented, to close the new view and remove the ad video, call `cleanWithViewController:` method  from the controller :
+
+  ```objective-c 
+[self.teadsInRead cleanWithViewController:self]
+```
+
+Best way to automatically clean native video, is to call `clean` method inside `-(void)dealloc {}` of your controller :
+
+  ```objective-c
+- (void)dealloc {
+    [self.teadsInRead clean];
 }
 ```
