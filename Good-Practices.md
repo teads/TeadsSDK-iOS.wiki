@@ -1,6 +1,7 @@
 ###Summary
 - [Native video](#native-video)
   - [Allocate and load a native video](#allocate-and-load-a-native-video)
+  - [Deallocate a native video](#deallocate-a-native-video)
   - [Track your video ad status](#track-your-video-ad-status)
   - [Pause/resume your video ad](#pauseresume-your-video-ad)
   - [Remove and release resources used by the ad](#remove-and-release-resources-used-by-the-ad)
@@ -36,6 +37,22 @@ _(For implementation of all ad formats in other elements, read [[Native video|Na
 <u>**The publisher has the responsibility of the `load` method call: not do to it if the TeadsNativeVideo object is already loaded or presented.**</u>
 
 Depending on your application's view hierarchy, you should test the TeadsNativeVideo object status : read [Track your video ad status](#track-your-video-ad-status) to see a way to do so.
+
+####Deallocate a native video
+
+If you want to deallocate a native video and all its content, you can call `clean` method : all elements related to native video will be cleaned, and if video frame has been presented it will be removed.
+
+```objective-c 
+[self.teadsInRead clean];
+```
+
+Best way to automatically clean native video, is to call `clean` method inside `-(void)dealloc {}` of your controller :
+
+  ```objective-c
+- (void)dealloc {
+    [self.teadsInRead clean];
+}
+```
 
 ####Track your video ad status
 
