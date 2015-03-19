@@ -120,7 +120,7 @@ Add the following code to your view controller's viewDidAppear and viewDidDisapp
 
 ```objective-c
 -(void)viewDidAppear:(BOOL)animated {
-  [super viewDidAppear];
+  [super viewDidAppear:animated];
 
   // ... your other -viewDidAppear code ..
 
@@ -135,7 +135,7 @@ Add the following code to your view controller's viewDidAppear and viewDidDisapp
 }
 
 -(void)viewDidDisappear:(BOOL)animated {
-    [super viewDidDisappear];
+    [super viewDidDisappear:animated];
     
   // ... your other -viewDidDisappear code ..
 
