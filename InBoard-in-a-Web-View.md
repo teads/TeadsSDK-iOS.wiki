@@ -25,7 +25,7 @@ Add the following code to your view controller's viewDidLoad method :
   // ... your other -viewDidLoad code ..
 
   // Create the teadsInBoard with a PLACEMENT_ID, an UIWebView, a rootViewController and a delegate
-  self.teadsInBoard = [[TeadsNativeVideo alloc] initInBoardWithPlacementId:@"YOUR_PLACEMENT_ID"  webView:self.webView rootViewController:self delegate:self]; 
+  self.teadsInBoard = [[TeadsNativeVideo alloc] initInBoardWithPlacementId:@"YOUR_PLACEMENT_ID"  uiWebView:self.webView rootViewController:self delegate:self]; 
   ...
 }
   ```
