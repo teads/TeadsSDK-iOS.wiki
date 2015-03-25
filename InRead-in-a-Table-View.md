@@ -79,7 +79,7 @@ You can do it in your view controller's viewDidAppear and viewDidDisappear metho
 For further informations about inRead and TeadsNativeVideo integration, you can [[go to Good Practices|Good-Practices]].
 
 
-### Change inRead Table View location
+### Change inRead Table View indexPath
 
 You can change the indexPath of your inRead **after init** if needed with ```setInReadInsertionIndexPath:``` method.
 
