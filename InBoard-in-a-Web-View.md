@@ -30,6 +30,13 @@ Add the following code to your view controller's viewDidLoad method :
 }
   ```
 
+<u>**Note for WKWebView**</u>
+
+If you are using a WKWebView, only the init method differs from using a UIWebView (everything else is the same) : 
+```objective-c
+  self.teadsInBoard = [[TeadsNativeVideo alloc] initInBoardWithPlacementId:@"YOUR_PLACEMENT_ID"  wkWebView:self.wkWebView rootViewController:self delegate:self]; 
+  ```
+
 *(see [[Placement ID(s) Registration|Placement-IDs-Registration]] for more info about “YOUR_PLACEMENT_ID”)*
 
 Add the following code to your view controller's viewDidAppear and viewDidDisappear methods
