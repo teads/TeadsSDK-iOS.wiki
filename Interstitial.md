@@ -132,4 +132,11 @@ TeadsInterstitialDelegate includes a variety of optional callbacks that you may 
  * @param interstitial  : the TeadsInterstitial object
  */
 - (void)teadsInterstitialRewardUnlocked:(TeadsInterstitial *)interstitial;
+
+/**
+ * Interstitial Did Clean
+ *
+ * @param interstitial  : the TeadsInterstitial object
+ */
+- (void)teadsInterstitialDidClean:(TeadsInterstitial *)interstitial;
   ```
