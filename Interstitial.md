@@ -27,7 +27,6 @@ Then, add the following code to your view controller's viewDidLoad method :
 
   // ... your other -viewDidLoad code ..
 
-
   // Create the teadsInterstitial with a PLACEMENT_ID, a frame, a rootViewController and a delegate
   self.teadsInterstitial = [[TeadsInterstitial alloc] initWithPlacementId:@"YOUR_PLACEMENT_ID" rootViewController:self delegate:self];
 }
