@@ -32,7 +32,6 @@ Add the following code to your view controller's viewDidLoad method :
 
   // ... your other -viewDidLoad code ..
 
-
   // Create the teadsInRead with a PLACEMENT_ID, a UI element after which the inRead will be displayed, a scrollView, a rootViewController and a delegate
   self.teadsInRead = [[TeadsNativeVideo alloc] initInReadWithPlacementId:@"YOUR_PLACEMENT_ID"  afterView:self.labelForVideo scrollView:self.scrollView rootViewController:self delegate:self];
   ...
@@ -131,6 +130,7 @@ You can call `viewControllerDisappeared:self:` method in viewDidDisappear inRead
     [super viewDidDisappear];
     
    // ... your other -viewDidDisappear code ..
+
     [self.teadsInRead viewControllerDisappeared:self];
 }
   ```
