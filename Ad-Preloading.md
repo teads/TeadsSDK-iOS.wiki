@@ -20,6 +20,7 @@ This means you can preload **in Teads Ad Factory** a maximum of 5 native videos 
 
 Each video will be stored until it is consumed (loaded somewhere in your app), or until time limit for usage has expired.
 
+
 <u>**Time limit**</u>
 
 The time limit to use a preloaded video is **5 minutes**. After that, ad is removed from SDK caching system, and _teadsAdType:DidExpire:_ delegate method is triggered.
