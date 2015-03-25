@@ -23,7 +23,6 @@ Add the following code to your view controller's viewDidLoad method :
 
   // ... your other -viewDidLoad code ..
 
-
   //Create an NSIndexPath, it will be used to place the ad in the table view
   NSIndexPath *pathForTeadsInRead = [NSIndexPath indexPathForRow:2 inSection:0];
 
