@@ -1,5 +1,15 @@
+###Summary
+- [Display an inRead in a Table View](#display-an-inread-in-a-table-view)
+  - [Step 1 - Imports and properties](#step-1)
+  - [Step 2 - Init](#step-2)
+  - [Step 3 - Load](#step-3)
+- [Change inRead Table View indexPath](#change-inread-table-view-indexpath)
+- [Receiving InRead Delegate Callbacks](#receiving-inread-delegate-callbacks)
+
+
 ###Display an inRead in a Table View
 
+####Step 1
 Import the ```TeadsNativeVideo.h``` header file in your view controller's header file:
 
   ```objective-c
@@ -15,13 +25,14 @@ Declare a ```TeadsNativeVideo *teadsInRead``` property :
 @property (nonatomic, strong) TeadsNativeVideo *teadsInRead;
   ```
 
-
+####Step 2 
 Add the following code to your view controller's viewDidLoad method :
 
 ```objective-c
 -(void)viewDidLoad{
 
   // ... your other -viewDidLoad code ..
+
 
   //Create an NSIndexPath, it will be used to place the ad in the table view
   NSIndexPath *pathForTeadsInRead = [NSIndexPath indexPathForRow:2 inSection:0];
@@ -34,7 +45,11 @@ Add the following code to your view controller's viewDidLoad method :
 
 *(see [[Placement ID(s) Registration|Placement-IDs-Registration]] for more info about “YOUR_PLACEMENT_ID”)*
 
-Add the following code to your view controller's viewDidAppear and viewDidDisappear methods
+####Step 3
+
+You can now call  ```load``` method to load your inRead. It will be displayed on screen when its location in tableview is presented.
+
+You can do it in your view controller's viewDidAppear and viewDidDisappear methods :
 
 ```objective-c
 -(void)viewDidAppear:(BOOL)animated {
@@ -63,6 +78,19 @@ Add the following code to your view controller's viewDidAppear and viewDidDisapp
 
 
 For further informations about inRead and TeadsNativeVideo integration, you can [[go to Good Practices|Good-Practices]].
+
+
+### Change inRead Table View location
+
+You can change the indexPath of your inRead **after init** if needed with ```setInReadInsertionIndexPath:``` method.
+
+<u>Note</u> : ```setInReadInsertionIndexPath:``` must be called **before ```load``` call**.
+
+```objective-c
+  NSIndexPath *newIndexPathForTeadsInRead = [NSIndexPath indexPathForRow:6 inSection:0];
+
+  [self.teadsInRead setInReadInsertionIndexPath:newIndexPathForTeadsInRead];
+  ```
 
 
 ### Receiving InRead Delegate Callbacks
@@ -235,11 +263,4 @@ TeadsNativeVideoDelegate includes a variety of optional callbacks that you may c
  * @param nativeVideo  : the TeadsNativeVideo object
  */
 - (void)teadsNativeVideoSkipButtonDidShow:(TeadsNativeVideo *)nativeVideo;
-
-/**
- * NativeVideo did clean (all related resoures have been removed)
- *
- * @param nativeVideo  : the TeadsNativeVideo object
- */
-- (void)teadsNativeVideoDidClean:(TeadsNativeVideo *)nativeVideo;
   ```
