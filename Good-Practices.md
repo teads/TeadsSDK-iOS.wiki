@@ -42,11 +42,10 @@ Depending on your application's view hierarchy, you should test the TeadsNativeV
 
 To know if your native video has been loaded successfully, you can check its *isLoaded* property.
 
-  ```objective-c
-	BOOL myNativeVideoIsLoaded = self.teadsInRead.isLoaded;
-	
-	if(myNativeVideoIsLoaded) {
-		//Do whatever you want	}
+  ```objective-c	
+	if(self.teadsInRead.isLoaded) {
+		//Do whatever you want
+	}
 ```
   
 
@@ -96,7 +95,8 @@ To know if your native video has been loaded successfully, you can check its *is
 	BOOL myInterstitialIsLoaded = self.teadsInterstitial.isLoaded;
 	
 	if(myInterstitialIsLoaded) {
-		//Do whatever you want	}
+		//Do whatever you want
+	}
 ```
 
 You can use delegates methodes to track interstitial load state
