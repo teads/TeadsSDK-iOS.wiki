@@ -19,13 +19,11 @@ Declare that your view controller implements the TeadsNativeVideoDelegate protoc
   ```objective-c
 @interface MyViewController : UIViewController <TeadsNativeVideoDelegate>
   ```
-Declare a ```TeadsNativeVideo *teadsInBoard``` property, and a boolean to track your ad status : 
+Declare a ```TeadsNativeVideo *teadsInBoard``` property : 
   ```objective-c
 @property (nonatomic, strong) TeadsNativeVideo *teadsInBoard;
-@property (assign, nonatomic) BOOL adExperienceLoaded;
   ```
 
-*(read [[Good Practices : track your video ad status |Good-Practices#track-your-video-ad-status]] to know when to set the tracking boolean)*
 
 ####Step 2 
 Important : if you are using views with autolayout, go directly to <b>Step 2 bis</b> [<u>Using views with autolayout part</u>](#using-views-with-autolayout).
@@ -39,8 +37,6 @@ Add the following code to your view controller's viewDidLoad method :
 
   // ... your other -viewDidLoad code ..
 
-  //Your custom ad tracking status : the ad is not loaded yet
-  self.adExperienceLoaded = NO;
 
   // Create the teadsInBoard with a PLACEMENT_ID, a UI element after which the inBoard will be displayed, a scrollView, a rootViewController and a delegate
   self.teadsInBoard = [[TeadsNativeVideo alloc] initInBoardWithPlacementId:@"YOUR_PLACEMENT_ID"  referenceView:self.labelForVideo scrollView:self.scrollView rootViewController:self delegate:self];
@@ -103,9 +99,6 @@ Add the following code to your view controller's viewDidLoad method :
 
   // ... your other -viewDidLoad code ..
 
-  //Your custom ad tracking status : the ad is not loaded yet
-  self.adExperienceLoaded = NO;
-
   // Create the teadsInBoard with a PLACEMENT_ID, a UI element 'self.inBoardView created in your .xib or storyboard and linked to your controller, a scrollView, a rootViewController and a delegate
   self.teadsInBoard = [[TeadsNativeVideo alloc] initInBoardWithPlacementId:@"YOUR_PLACEMENT_ID" forPlaceHolder:self.inBoardView withHeightConstraint:self.inBoardConstraint scrollView:self.scrollView rootViewController:self delegate:self];
   ...
@@ -125,7 +118,7 @@ Add the following code to your view controller's viewDidAppear and viewDidDisapp
   // ... your other -viewDidAppear code ..
 
   //Check the status of your TeadsNativeVideo
-  if (self.adExperienceLoaded) {
+  if (self.teadsInBoard.isLoaded) {
     //If loaded, let know your teadsInBoard that your view has appeared : it will take proper actions on video ad (play if displayed, pause if not, show if needed, etc..)
     [self.teadsInBoard viewControllerAppeared:self];    
   } else {
@@ -139,9 +132,7 @@ Add the following code to your view controller's viewDidAppear and viewDidDisapp
     
   // ... your other -viewDidDisappear code ..
 
-  if (self.adExperienceLoaded) {
     [self.teadsInBoard viewControllerDisappeared:self];
-  }
 }
   ```
 

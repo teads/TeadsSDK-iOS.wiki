@@ -14,13 +14,11 @@ Declare that your view controller implements the TeadsInterstitialDelegate proto
   ```objective-c
 @interface MyViewController : UIViewController <TeadsInterstitialDelegate>
   ```
-Declare a ```TeadsInterstitial *teadsInterstitial``` , and a boolean to track your ad status :
+Declare a ```TeadsInterstitial *teadsInterstitial```  :
   ```objective-c
 @property (nonatomic, strong) TeadsInterstitial *teadsInterstitial;
-@property (assign, nonatomic) BOOL teadsInterstitialIsLoaded;
   ```
 
-*(read [[Good Practices : track your video ad status |Good-Practices#track-your-video-ad-status]] to know when to set the tracking boolean)*
 
 Then, add the following code to your view controller's viewDidLoad method : 
 
@@ -29,8 +27,6 @@ Then, add the following code to your view controller's viewDidLoad method :
 
   // ... your other -viewDidLoad code ..
 
-  //Your custom ad tracking status : the ad is not loaded yet
-  self.teadsInterstitialIsLoaded = NO;
 
   // Create the teadsInterstitial with a PLACEMENT_ID, a frame, a rootViewController and a delegate
   self.teadsInterstitial = [[TeadsInterstitial alloc] initWithPlacementId:@"YOUR_PLACEMENT_ID" rootViewController:self delegate:self];
@@ -57,8 +53,6 @@ If you want to show as soon as it is available, you can make the `show` call in 
 - (void)teadsInterstitialDidLoad:(TeadsInterstitial *)interstitial{
   
   // ... your other code ..
-
-  self.teadsInterstitialIsLoaded = YES;
 
   // Present the ad modally
   [self.teadsInterstitial show];

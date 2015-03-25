@@ -10,12 +10,10 @@ Declare that your view controller implements the TeadsNativeVideoDelegate protoc
   ```objective-c
 @interface MyViewController : UIViewController <UIWebViewDelegate, TeadsNativeVideoDelegate>
   ```
-Declare a ```TeadsNativeVideo *teadsInRead``` property, and a boolean to track your ad status :
+Declare a ```TeadsNativeVideo *teadsInRead``` property :
   ```objective-c
 @property (nonatomic, strong) TeadsNativeVideo *teadsInRead;
-@property (assign, nonatomic) BOOL adExperienceLoaded;
   ```
-*(read [[Good Practices : track your video ad status |Good-Practices#track-your-video-ad-status]] to know when to set the tracking boolean)*
 
 Add the following code to your view controller's viewDidLoad method :
 
@@ -24,8 +22,6 @@ Add the following code to your view controller's viewDidLoad method :
 
   // ... your other -viewDidLoad code ..
 
-  //Your custom ad tracking status : the ad is not loaded yet
-  self.adExperienceLoaded = NO;
   // Create the teadsInRead with a PLACEMENT_ID, a PlaceHolder Text, an UIWebView, a rootViewController and a delegate
   self.teadsInRead = [[TeadsNativeVideo alloc] initInReadWithPlacementId:@"YOUR_PLACEMENT_ID" placeholderText:@"YOUR_PLACEHOLDER" webView:self.webView rootViewController:self delegate:self]; 
   ...
@@ -59,7 +55,7 @@ Add the following code to your view controller's viewDidAppear and viewDidDisapp
   // ... your other -viewDidAppear code ..
 
   //Check the status of your TeadsNativeVideo
-  if (self.adExperienceLoaded) {
+  if (self.teadsInRead.isLoaded) {
     //If loaded, let know your teadsInRead that your view has appeared : it will take proper actions on video ad (play if displayed, pause if not, show if needed, etc..)
     [self.teadsInRead viewControllerAppeared:self];    
   } else {
@@ -73,9 +69,7 @@ Add the following code to your view controller's viewDidAppear and viewDidDisapp
     
   // ... your other -viewDidDisappear code ..
 
-  if (self.adExperienceLoaded) {
     [self.teadsInRead viewControllerDisappeared:self];
-  }
 }
   ```
 

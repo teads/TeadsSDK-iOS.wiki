@@ -12,13 +12,11 @@ Declare that your view controller implements the TeadsNativeVideoDelegate protoc
   ```objective-c
 @interface MyViewController : UIPageViewController <TeadsNativeVideoDelegate>
   ```
-Declare a ```TeadsNativeVideo *teadsInSwipe``` property, and a boolean to track your ad status :
+Declare a ```TeadsNativeVideo *teadsInSwipe``` property :
   ```objective-c
 @property (nonatomic, strong) TeadsNativeVideo *teadsInSwipe;
-@property (assign, nonatomic) BOOL teadsInSwipeIsLoaded;
   ```
 
-*(read [[Good Practices : track your video ad status |Good-Practices#track-your-video-ad-status]] to know when to set the tracking boolean)*
 
 Then, add the following code to your view controller's viewDidLoad method : 
 
@@ -26,9 +24,6 @@ Then, add the following code to your view controller's viewDidLoad method :
 -(void)viewDidLoad {
 
   // ... your other -viewDidLoad code ..
-
-  //Your custom ad tracking status : the ad is not loaded yet
-  self.teadsInSwipeIsLoaded = NO;
 
   // Create the teadsInSwipe with a PLACEMENT_ID, a pageViewController, an index at which the inSwipe will be inserted, the current index of the pageViewController, and a delegate
   self.teadsInSwipe = [[TeadsNativeVideo alloc] initInSwipeWithPlacementId:@"YOUR_PLACEMENT_ID"  pageViewController:self insertionIndex:2 currentIndex:0 delegate:self];

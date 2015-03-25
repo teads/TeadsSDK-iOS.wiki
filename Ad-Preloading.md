@@ -14,11 +14,15 @@ Teads SDK offers you the possibility to preload ads whenever you want, and use t
 ###Restrictions
 <u>**Quantity limit**</u>
 
-The limit is up to **5 ad preloaded for each type**. Meaning a maximum of 5 native and 5 fullscreen, until consumation or expiration to add a new one.
+In Teads Ad Factory, the limit is up to **5 ad preloaded for each type**. 
+
+This means you can preload **in Teads Ad Factory** a maximum of 5 native videos and 5 fullscreen videos with their respective PIDs.
+
+Each video will be stored until it is consumed (loaded somewhere in your app), or until time limit for usage has expired.
 
 <u>**Time limit**</u>
 
-The time limit to use a preloaded video is **5 minutes**. After that ad is removed from SDK caching system, and _teadsAdType:DidExpire:_ delegate method is triggered.
+The time limit to use a preloaded video is **5 minutes**. After that, ad is removed from SDK caching system, and _teadsAdType:DidExpire:_ delegate method is triggered.
 
 ###Teads Ad Factory Implementation
 

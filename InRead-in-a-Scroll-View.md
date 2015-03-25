@@ -15,12 +15,10 @@ Import the ```TeadsNativeVideo.h``` header file in your view controller's header
 #import <TeadsSDK/TeadsNativeVideo.h>
   ```
 
-Declare a ```TeadsNativeVideo *teadsInRead``` property, and a boolean to track your ad status :
+Declare a ```TeadsNativeVideo *teadsInRead``` property :
   ```objective-c
 @property (nonatomic, strong) TeadsNativeVideo *teadsInRead;
-@property (assign, nonatomic) BOOL adExperienceLoaded;
   ```
-*(see [[Good Practices : track your video ad status |Good-Practices#track-your-video-ad-status]] to know when to set the tracking boolean)*
 
 ####Step 2 
 Important : if you are using views with autolayout, go directly to <b>Step 2 bis</b> [<u>Using views with autolayout part</u>](#using-views-with-autolayout).
@@ -34,8 +32,6 @@ Add the following code to your view controller's viewDidLoad method :
 
   // ... your other -viewDidLoad code ..
 
-  //Your custom ad tracking status : the ad is not loaded yet
-  self.adExperienceLoaded = NO;
 
   // Create the teadsInRead with a PLACEMENT_ID, a UI element after which the inRead will be displayed, a scrollView, a rootViewController and a delegate
   self.teadsInRead = [[TeadsNativeVideo alloc] initInReadWithPlacementId:@"YOUR_PLACEMENT_ID"  afterView:self.labelForVideo scrollView:self.scrollView rootViewController:self delegate:self];
@@ -94,9 +90,6 @@ Add the following code to your view controller's viewDidLoad method :
 
   // ... your other -viewDidLoad code ..
 
-  //Your custom ad tracking status : the ad is not loaded yet
-  self.adExperienceLoaded = NO;
-
   // Create the teadsInRead with a PLACEMENT_ID, a UI element 'self.inReadView created in your .xib or storyboard and linked to your controller, a scrollView, a rootViewController and a delegate
   self.teadsInRead = [[TeadsNativeVideo alloc] initInReadWithPlacementId:@"YOUR_PLACEMENT_ID" forPlaceHolder:self.inReadView withHeightConstraint:self.inReadConstraint scrollView:self.scrollView rootViewController:self delegate:self];
   ...
@@ -108,12 +101,7 @@ Add the following code to your view controller's viewDidLoad method :
 For further informations about inRead and TeadsNativeVideo integration, you can [[go to Good Practices|Good-Practices]].
 
 ####Step 3
-You can use a boolean to [[track your video ad status|Good-Practices#track-your-video-ad-status]].
-```objective-c 
-@property (assign, nonatomic) BOOL adExperienceLoaded;
-```
-
-Add then the following code to your view controller's viewDidAppear to load the ad.
+You can then do the following in your view controller's viewDidAppear to load the ad.
 
 ```objective-c
 -(void)viewDidAppear:(BOOL)animated {
@@ -122,7 +110,7 @@ Add then the following code to your view controller's viewDidAppear to load the 
   // ... your other -viewDidAppear code ..
 
   //Check the status of your TeadsNativeVideo
-  if (self.adExperienceLoaded) {
+  if (self.teadsInRead.isLoaded) {
     //If loaded, let know your teadsInRead that your view has appeared : it will take proper actions on video ad (play if displayed, pause if not, show if needed, etc..)
     [self.teadsInRead viewControllerAppeared:self];    
   } else {
@@ -143,9 +131,7 @@ You can call `viewControllerDisappeared:self:` method in viewDidDisappear inRead
     [super viewDidDisappear];
     
    // ... your other -viewDidDisappear code ..
-  if (self.adExperienceLoaded) {
     [self.teadsInRead viewControllerDisappeared:self];
-  }
 }
   ```
 

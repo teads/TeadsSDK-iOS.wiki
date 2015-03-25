@@ -40,29 +40,15 @@ Depending on your application's view hierarchy, you should test the TeadsNativeV
 
 ####Track your video ad status
 
-Among many other ways, you can declare and use BOOL properties to keep a track of the current status of your ad.
+To know if your native video has been loaded successfully, you can check its *isLoaded* property.
 
   ```objective-c
-@interface MyViewController : UIViewController <TeadsNativeVideoDelegate>
-
-@property (assign, nonatomic) BOOL adIsLoaded;
-
-@end
+	BOOL myNativeVideoIsLoaded = self.teadsInRead.isLoaded;
+	
+	if(myNativeVideoIsLoaded) {
+		//Do whatever you want	}
 ```
   
-  And change their value when delegate methods are triggered
-
-  ```objective-c
-#pragma mark - TeadsNativeVideoDelegate
-
-- (void)teadsNativeVideoDidLoad:(TeadsNativeVideo *)nativeVideo {
-    self.adIsLoaded = YES;
-}
-
--(void)teadsNativeVideoDidCollapse:(TeadsNativeVideo *)nativeVideo {
-    self.adIsLoaded = NO;
-}
-```
 
 ####Pause/resume your video ad
 
@@ -86,9 +72,7 @@ Here the inRead play will resume when the view has appeared.
       [super viewDidAppear:animated];
       // ... your other -viewDidAppear code ..
 
-      if(self.adIsLoaded) {
         [self.teadsInRead requestPlay];
-      }
 }
 ```
 
@@ -98,7 +82,7 @@ You must call `show` method only when your insterstitial is loaded.
 
 ```objective-c 
 //Teads Interstitial is loaded ?
-if (self.teadsInterstitialIsLoaded) {
+if (self.teadsInterstitial.isLoaded) {
   //We show it
   [self.teadsInterstitial show];
 }
@@ -106,23 +90,32 @@ if (self.teadsInterstitialIsLoaded) {
 
 ####Track your inFlow ad status
 
+To know if your native video has been loaded successfully, you can check its *isLoaded* property.
+
+  ```objective-c
+	BOOL myInterstitialIsLoaded = self.teadsInterstitial.isLoaded;
+	
+	if(myInterstitialIsLoaded) {
+		//Do whatever you want	}
+```
+
 You can use delegates methodes to track interstitial load state
 
 ```objective-c 
 //Teads Interstitial is loaded ?
 - (void)teadsInterstitial:(TeadsInterstitial *)interstitial didFailLoading:(TeadsError *)error {
-    self.teadsInterstitialIsLoaded = NO;
+    
 }
 
 // Interstitial Did Load (loaded successfully)
 - (void)teadsInterstitialDidLoad:(TeadsInterstitial *)interstitial {
-    self.teadsInterstitialIsLoaded = YES;
+    
 }
 
 // Interstitial Did Dismiss Fullscreen (closed)
 - (void)teadsInterstitialDidDismissFullScreen:(TeadsInterstitial *)interstitial {
     //has been dismissed : ad is not loaded anymore
-    self.teadsInterstitialIsLoaded = NO;
+    
 }
 ```
 
