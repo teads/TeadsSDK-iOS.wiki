@@ -23,7 +23,7 @@ Add the following code to your view controller's viewDidLoad method :
   // ... your other -viewDidLoad code ..
 
   // Create the teadsInRead with a PLACEMENT_ID, a PlaceHolder Text, an UIWebView, a rootViewController and a delegate
-  self.teadsInRead = [[TeadsNativeVideo alloc] initInReadWithPlacementId:@"YOUR_PLACEMENT_ID" placeholderText:@"YOUR_PLACEHOLDER" webView:self.webView rootViewController:self delegate:self]; 
+  self.teadsInRead = [[TeadsNativeVideo alloc] initInReadWithPlacementId:@"YOUR_PLACEMENT_ID" placeholderText:@"YOUR_PLACEHOLDER" uiWebView:self.webView rootViewController:self delegate:self]; 
   ...
 }
   ```
