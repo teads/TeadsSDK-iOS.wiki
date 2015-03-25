@@ -28,6 +28,14 @@ Add the following code to your view controller's viewDidLoad method :
 }
   ```
 
+<u>**Note for WKWebView**</u>
+
+Only the init method for your inRead in a WKWebView differs from using a UIWebView (everything else is the same) : 
+```objective-c
+  self.teadsInRead = [[TeadsNativeVideo alloc] initInReadWithPlacementId:@"YOUR_PLACEMENT_ID" placeholderText:@"YOUR_PLACEHOLDER" wkWebView:self.wkWebView rootViewController:self delegate:self]; 
+  ```
+
+
 **Explanations for “YOUR_PLACEHOLDER”**
 
 _“YOUR_PLACEHOLDER”_ can be an empty string : the script will automatically calculate the right place for the inRead ad to be displayed.
