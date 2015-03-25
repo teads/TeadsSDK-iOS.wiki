@@ -86,9 +86,7 @@ Here the inRead play will resume when the view has appeared.
       [super viewDidAppear:animated];
       // ... your other -viewDidAppear code ..
 
-      if(self.adIsLoaded) {
-        [self.teadsInRead requestPlay];
-      }
+      [self.teadsInRead requestPlay];
 }
 ```
 
