@@ -33,7 +33,7 @@ Now add all the required iOS Frameworks listed below if your application is not 
 
 
 ###Configure Build Settings###
-The TeadsSDK requires the -ObjC linker flag to be set. Open the "Build Settings" tab, in the "Linking" section, locate the "Other Linker Flags" setting and add the "-ObjC" flag:
+The TeadsSDK requires the -ObjC linker flag to be set. Open the "Build Settings" tab, in the "Linking" section, locate the "Other Linker Flags" setting and add the "**-ObjC**" flag:
 
 [[obj-c.png]]
 
