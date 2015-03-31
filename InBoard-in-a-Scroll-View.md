@@ -1,5 +1,5 @@
 ###Summary
-- [Display an inBoard in a Scroll View](#display-an-inrboard-in-a-scroll-view)
+- [Display an inBoard in a Scroll View](#display-an-inboard-in-a-scroll-view)
   - [Step 1](#step-1)
   - [Step 2 - w/o autolayout](#step-2)
   - [Step 2 bis - w/ autolayout](#step-2-bis)
