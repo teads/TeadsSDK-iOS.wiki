@@ -121,9 +121,7 @@ TeadsNativeVideoDelegate includes a variety of optional callbacks that you may c
  *
  * @param interstitial  : the TeadsNativeVideo object
  */
-- (void)teadsNativeVideoFailedToFindAvailableSlot:(TeadsNativeVideo *)nativeVideo {
-    
-}
+- (void)teadsNativeVideoFailedToFindAvailableSlot:(TeadsNativeVideo *)nativeVideo;
 
 /**
  * NativeVideo Will Start Playing (loading)
