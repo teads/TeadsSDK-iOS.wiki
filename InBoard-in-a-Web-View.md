@@ -1,4 +1,9 @@
-###Display an inRead in a Web View
+###Summary
+- [Display an InBoard in a Web View](#display-an-inboard-in-a-web-view)
+- [Particular integrations](#particular-integrations)
+- [Receiving InBoard Delegate Callbacks](#receiving-inboard-delegate-callbacks)
+
+###Display an InBoard in a Web View
 
 Import the ```TeadsNativeVideo.h``` header file in your view controller's header file:
 
@@ -69,7 +74,25 @@ Add the following code to your view controller's viewDidAppear and viewDidDisapp
 For further informations about inBoard and TeadsNativeVideo integration, you can read [[Good Practices|Good-Practices]]
 
 
-### Receiving InRead Delegate Callbacks
+#### Embedded WebView
+
+For some reason you may have embedded your WebView in another scrollable element (ScrollView, TableView).
+
+**What to do in this case**
+
+After you initiated your inBoard, you should use method ```setAltScrollView:``` to specify the main parent scrollable UI element :
+
+```objective-c
+// Create the teadsInBoard with a PLACEMENT_ID, an UIWebView, a rootViewController and a delegate
+self.teadsInBoard = [[TeadsNativeVideo alloc] initInBoardWithPlacementId:@"YOUR_PLACEMENT_ID"  uiWebView:self.webView rootViewController:self delegate:self]; 
+
+[self.teadsInBoard setAltScrollView:self.scrollView];
+...
+  ```
+
+In that case, the WebView is a subview of ```self.scrollView```, and ```self.scrollView``` itself is not a subview of another scrollable UI element.
+
+### Receiving InBoard Delegate Callbacks
 
 TeadsNativeVideoDelegate includes a variety of optional callbacks that you may choose to implement in your view controller. Using these delegate methods, you can be notified of events such as when an ad has successfully loaded, or when the ad is about to present or dismiss a modal view.
 
