@@ -1,3 +1,8 @@
+###Summary
+- [Display an inRead in a Web View](#display-an-inread-in-a-web-view)
+- [Particular integrations](#particular-integrations)
+- [Receiving InRead Delegate Callbacks](#receiving-inread-delegate-callbacks)
+
 ###Display an inRead in a Web View
 
 Import the ```TeadsNativeVideo.h``` header file in your view controller's header file:
@@ -84,6 +89,29 @@ Add the following code to your view controller's viewDidAppear and viewDidDisapp
 
 For further informations about inRead and TeadsNativeVideo integration, you can [[go to Good Practices|Good-Practices]].
 
+### Particular integrations
+
+#### Embedded WebView
+
+For some reason you may have embedded your WebView in another scrollable element (ScrollView, TableView).
+
+**What to do in this case**
+
+After you initiated your inBoard, you should use method ```setAltScrollView:``` to specify the main parent scrollable UI element :
+
+```objective-c
+// Create the teadsInRead with a PLACEMENT_ID, a PlaceHolder Text, an UIWebView, a rootViewController and a delegate
+self.teadsInRead = [[TeadsNativeVideo alloc] initInReadWithPlacementId:@"YOUR_PLACEMENT_ID" placeholderText:@"YOUR_PLACEHOLDER" uiWebView:self.webView rootViewController:self delegate:self]; 
+
+[self.teadsInRead setAltScrollView:self.scrollView];
+...
+  ```
+
+In that case, the WebView is a subview of ```self.scrollView```, and ```self.scrollView``` itself is not a subview of another scrollable UI element.
+
+**Requisites**
+- WebView scroll have to be disabled
+- The UI element matching our ```self.scrollView``` have to be the main scrollable element
 
 ### Receiving InRead Delegate Callbacks
 
