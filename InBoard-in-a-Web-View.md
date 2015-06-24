@@ -73,6 +73,7 @@ Add the following code to your view controller's viewDidAppear and viewDidDisapp
 
 For further informations about inBoard and TeadsNativeVideo integration, you can read [[Good Practices|Good-Practices]]
 
+### Particular integrations
 
 #### Embedded WebView
 
