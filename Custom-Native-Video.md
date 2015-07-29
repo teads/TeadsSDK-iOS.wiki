@@ -12,7 +12,7 @@ Each iOS application is different. You may are using iOS UI elements in a sophis
 
 Starting from this finding, we put at your disposal what we call the "Customizable" Native Video : Its main goal is to give you our video player frame and its methods (redefine size, etc..), and you will then just have to add it where you want it to be.
 
-
+Check [in the demo project](https://github.com/teads/TeadsSDK-iOS) for a concrete implementation.
 
 ###Quick customizable Native Video integration in a ScrollView
 
@@ -56,9 +56,11 @@ Create and load the Native Video in your view controller's viewDidLoad method :
 This step concerns the part of displaying and removing the Native Video in the UIScrollView. We recommand to do these actions when ```teadsNativeVideoDidLoad``` and ```teadsNativeVideoDidStop``` callback methods are triggered.
 
 
-Here, when ```teadsNativeVideoDidLoad``` is called we :
-1. set the Native Video player a frame
-2. check that the frame provided allows the Native Video to be immediately played
+Here, when ```teadsNativeVideoDidLoad``` is called we : 
+
+**1 --** Set the Native Video player a frame
+
+**2 --** Check that the frame provided allows the Native Video to be immediately played
 
 ```objective-c
 //NativeVideo Did Load (loaded successfully)
@@ -78,7 +80,7 @@ Here, when ```teadsNativeVideoDidLoad``` is called we :
 }
   ```
 
-3. The video playing depends on visibility on screen.
+**3 --** The video playing depends on visibility on screen.
 
 The ScrollView being the top UI component of our exemple, we have to check when user scrolls that the Native Video will still be viewable (meaning enough visibility to allow playing)
 
@@ -109,7 +111,7 @@ The ScrollView being the top UI component of our exemple, we have to check when 
 }
   ```
 
-4. The advertisement has ended / user closed the ad
+**4 --** The advertisement has ended / user closed the ad
 ```teadsNativeVideoDidStop``` is then triggered, you have to remove the Native Video view from its container
 
 ```objective-c
