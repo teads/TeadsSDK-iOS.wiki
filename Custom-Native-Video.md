@@ -1,6 +1,6 @@
 ###Summary
 - [What is the customizable Native Video](#what-is-the-customizable-native-video)
-- [Quick customizable Native Video integration in a ScrollView][#quick-customizable-native-video-integration-in-a-scrollview]
+- [Quick customizable Native Video integration in a ScrollView](#quick-customizable-native-video-integration-in-a-scrollview)
   - [Step 1](#step-1)
   - [Step 2](#step-2)
   - [Step 3](#step-3)
