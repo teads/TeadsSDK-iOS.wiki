@@ -5,3 +5,4 @@ We provide different ad format types that use the native video player :
 - [[inRead|inRead]]
 - [[inBoard|inBoard]]
 - [[inSwipe|inSwipe]]
+- [[Custom|Custom-Native-Video]]
