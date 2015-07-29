@@ -15,6 +15,7 @@
     -  [[inRead|inRead]]
     -  [[inBoard|inBoard]]
     -  [[inSwipe|inSwipe]]
+    -  [[Custom|Custom-Native-Video]]
   -  [[Interstitial (inFlow)|Interstitial]]
 
 ### [[Ad Preloading|Ad-Preloading]]
