@@ -10,7 +10,7 @@
 
 Each iOS application is different. You may are using iOS UI elements in a sophisticated way that won't allow our inRead or inBoard to simply automatically work.
 
-Starting from this finding, we put at your disposal what we call the "Customizable" Native Video : Its main goal is to give you our video player frame and its methods (redefine size, etc..), and you will then just have to add it where you want it to be.
+Starting from this, we put at your disposal what we call the "Custom" Native Video : Its main goal is to give you our video player frame and its methods (to redefine size, make your own expanding animation etc..), and you will then just have to add it where you want it to be.
 
 Check [in the demo project](https://github.com/teads/TeadsSDK-iOS) for a concrete implementation.
 
