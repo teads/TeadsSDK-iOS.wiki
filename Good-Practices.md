@@ -1,7 +1,7 @@
 ###Summary
 - [Native video](#native-video)
   - [Allocate and load a native video](#allocate-and-load-a-native-video)
-  - [Track your video ad status](#track-your-video-ad-status)
+  - [Track your Native Video ad status](#track-your-native-video-ad-status)
   - [Pause/resume your video ad](#pauseresume-your-video-ad)
 - [Interstitial (inFlow)](#interstitial-inflow)
   - [Track your inFlow ad status](#track-your-inflow-ad-status)
@@ -38,7 +38,7 @@ _(For implementation of all ad formats in other elements, read [[Native video|Na
 Depending on your application's view hierarchy, you should test the TeadsNativeVideo object status : read [Track your video ad status](#track-your-video-ad-status) to see a way to do so.
 
 
-####Track your video ad status
+####Track your Native Video ad status
 
 ##### <u>isLoaded</u>
 
