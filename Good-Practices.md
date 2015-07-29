@@ -40,6 +40,8 @@ Depending on your application's view hierarchy, you should test the TeadsNativeV
 
 ####Track your video ad status
 
+##### <u>isLoaded</u>
+
 To know if your native video has been loaded successfully, you can check its *isLoaded* property.
 
   ```objective-c	
@@ -48,6 +50,25 @@ To know if your native video has been loaded successfully, you can check its *is
 	}
 ```
   
+##### <u>isStarted</u>
+
+To know if your native video has been started (video has been presented), you can check its *isStarted* property.
+
+  ```objective-c	
+	if(self.teadsInRead.isStarted) {
+		//Do whatever you want
+	}
+```
+
+##### <u>isPlaying</u>
+
+To know if your native video is playing, you can check its *isPlaying* property.
+
+  ```objective-c	
+	if(self.teadsInRead.isPlaying) {
+		//Do whatever you want
+	}
+```
 
 ####Pause/resume your video ad
 
