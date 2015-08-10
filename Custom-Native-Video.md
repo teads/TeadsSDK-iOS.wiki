@@ -6,6 +6,10 @@
   - [Step 3](#step-3)
 - [Receiving InRead Delegate Callbacks](#receiving-inread-delegate-callbacks)
 
+###_Note before using Custom Native Video_
+
+_<font color="red">We recommend developers to firstly look into other Native Video formats : they provide an automated insertion system that might simplify the integration in your application, and might also directly fit your needs.</font>_
+
 ###What is the customizable Native Video
 
 Each iOS application is different. You may are using iOS UI elements in a sophisticated way that won't allow our inRead or inBoard to simply automatically work.
@@ -121,7 +125,6 @@ The ScrollView being the top UI component of our exemple, we have to check when 
     [[self.teadsNativeVideo getNativeVideoView] removeFromSuperview];
 }
   ```
-
 
 
 
