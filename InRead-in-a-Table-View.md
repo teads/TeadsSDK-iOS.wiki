@@ -48,6 +48,8 @@ Add the following code to your view controller's viewDidLoad method :
 
 You can now call  ```load``` method to load your inRead. It will be displayed on screen when its location in tableview is presented.
 
+<u>**Important note :**</u> if your tableview data is loaded **asynchronously**, you should make the ```load``` call **once your data is loaded in your tableview**. 
+
 You can do it in your view controller's viewDidAppear and viewDidDisappear methods :
 
 ```objective-c
