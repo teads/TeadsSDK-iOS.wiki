@@ -44,6 +44,12 @@ Add the following code to your view controller's viewDidLoad method :
 }
   ```
 
+Parameters explanations : 
+- referenceView : a UI element contained in the scrollView you provide, ideally the first on the top of your scrollView
+- scrollView : the scrollView
+- rootViewController : the main controller of current view
+- delegate : the instance delegate of the scrollView
+
 *(see [[Placement ID(s) Registration|Placement-IDs-Registration]] for more info about “YOUR_PLACEMENT_ID”)*
 
 ####Step 2 bis
