@@ -37,7 +37,8 @@ Add the following code to your view controller's viewDidLoad method :
 
   // ... your other -viewDidLoad code ..
 
-  // Create the teadsInBoard with a PLACEMENT_ID, a UI element after which the inBoard will be displayed, a scrollView, a rootViewController and a delegate
+  // Create the teadsInBoard with a PLACEMENT_ID, a UI element after which the inBoard will be displayed, a referenceView, a scrollView, a rootViewController and a delegate
+  // The referenceView must be a UI element contained in the scrollView you provide, ideally the first on the top of your scrollView
   self.teadsInBoard = [[TeadsNativeVideo alloc] initInBoardWithPlacementId:@"YOUR_PLACEMENT_ID"  referenceView:self.labelForVideo scrollView:self.scrollView rootViewController:self delegate:self];
   ...
 }
