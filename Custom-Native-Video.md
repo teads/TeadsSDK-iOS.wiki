@@ -74,10 +74,10 @@ Here, when ```teadsNativeVideoDidLoad``` is called we :
     [self.teadsNativeVideo setNativeVideoViewFrame:nativeVideoFrame];
 
     //Since we wil add our Native Video in a UIScrollView, we check that our Native Video frame will meet the viewability requirement that allows the video to be played
-    if ([self.teadsNativeVideo isFrame:[self.teadsNativeVideo getNativeVideoView].frame viewableInView:self.scrollview] && self.teadsNativeVideo.isStarted == NO) {
+    if ([self.teadsNativeVideo isFrame:[self.teadsNativeVideo nativeVideoView].frame viewableInView:self.scrollview] && self.teadsNativeVideo.isStarted == NO) {
 
         //Native video is viewable : we ad its view to the ScrollView
-        [self.scrollview addSubview:[self.teadsNativeVideo getNativeVideoView]];
+        [self.scrollview addSubview:[self.teadsNativeVideo nativeVideoView]];
         //And then we start the video playing
         [self.teadsNativeVideo requestPlay];
     }
@@ -93,7 +93,7 @@ The ScrollView being the top UI component of our exemple, we have to check when 
     //Is the Native Video is started ? (= is it presented and playing or paused ?)
     if (self.teadsNativeVideo.isStarted) {
         //Is the Native Video frame is viewable in the ScrollView that is its superview ?
-        if ([self.teadsNativeVideo isFrame:[self.teadsNativeVideo getNativeVideoView].frame viewableInView:self.scrollview]){
+        if ([self.teadsNativeVideo isFrame:[self.teadsNativeVideo nativeVideoView].frame viewableInView:self.scrollview]){
             //Previous conditions are fulfilled, we now requestPlay only if NOT playing to avoid multiple requestPlay calls
             if (!self.teadsNativeVideo.isPlaying) {
                 [self.teadsNativeVideo requestPlay];
@@ -106,9 +106,9 @@ The ScrollView being the top UI component of our exemple, we have to check when 
     } 
     //Native Video is not started yet
     //If it is loaded and its frame is viewable in ScrollView
-    else if (self.teadsNativeVideo.isLoaded && [self.teadsNativeVideo isFrame:[self.teadsNativeVideo getNativeVideoView].frame viewableInView:self.scrollview]) {
+    else if (self.teadsNativeVideo.isLoaded && [self.teadsNativeVideo isFrame:[self.teadsNativeVideo nativeVideoView].frame viewableInView:self.scrollview]) {
         //You have to Native Video view to the ScrollView
-        [self.scrollview addSubview:[self.teadsNativeVideo getNativeVideoView]];
+        [self.scrollview addSubview:[self.teadsNativeVideo nativeVideoView]];
         //Make it play
         [self.teadsNativeVideo requestPlay];
     }
@@ -122,7 +122,7 @@ The ScrollView being the top UI component of our exemple, we have to check when 
 - (void)teadsNativeVideoDidStop:(TeadsNativeVideo *)nativeVideo{
     //Video has stopped playing (it ended or user touched close button)
     //We remove our Native Video view frame from the ScrollView
-    [[self.teadsNativeVideo getNativeVideoView] removeFromSuperview];
+    [[self.teadsNativeVideo nativeVideoView] removeFromSuperview];
 }
   ```
 
