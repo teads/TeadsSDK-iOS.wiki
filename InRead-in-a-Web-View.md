@@ -112,7 +112,7 @@ Then, you will have to pass the ScrollViewDidScroll events from your main scroll
 -(void)scrollViewDidScroll:(UIScrollView *)scrollView {
    [self.webView scrollViewDidScroll:scrollView];
 }
-...
+```
 
 In that case, the WebView is a subview of ```self.scrollView```, and ```self.scrollView``` itself is not a subview of another scrollable UI element.
 
