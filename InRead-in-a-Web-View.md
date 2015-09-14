@@ -109,6 +109,10 @@ self.teadsInRead = [[TeadsNativeVideo alloc] initInReadWithPlacementId:@"YOUR_PL
 
 Then, you will have to pass the ScrollViewDidScroll events from your main scrollView to the webView : 
 ```objective-c
+self.scrollView.delegate = self;
+
+[...]
+
 -(void)scrollViewDidScroll:(UIScrollView *)scrollView {
    [self.webView scrollViewDidScroll:scrollView];
 }
