@@ -31,11 +31,32 @@ Now add all the required iOS Frameworks listed below if your application is not 
 * `libsqlite3.0.dylib`
 * `libxml2.dylib`
 
+If you are using Xcode 7, the frameworks extensions are a bit different : 
+* `libsqlite3.0.tbd`
+* `libxml2.tbd`
 
 ###Configure Build Settings###
 The TeadsSDK requires the -ObjC linker flag to be set. Open the "Build Settings" tab, in the "Linking" section, locate the "Other Linker Flags" setting and add the "**-ObjC**" flag:
 
 [[obj-c.png]]
+
+##iOS 9 specific parameters##
+
+Even if Teads SDK if fully compliant with iOS 9 network restrictions (SSL ready), our partners are not all ready yet. This is why we highly recommend to allow non-ssl connexions until all ad servers and tracking vendors are ssl compliant too.
+
+Add **in your project `.plist` file** the following parameters, in source code view : 
+
+```
+<key>NSAppTransportSecurity</key>
+<dict>
+    <key>NSAllowsArbitraryLoads</key>
+    <true/>
+</dict>
+```
+
+Property List view : 
+
+[[plist.png]]
 
 ##Using the Teads iOS SDK in your app##
 
