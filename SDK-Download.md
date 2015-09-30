@@ -3,6 +3,6 @@
 	* `TeadsSDK.framework`
 	* `TeadsSDKResources.bundle`
 
-In order to start using TeadsSDK within your app, XCode 6.0 minimum is required.
+In order to start using TeadsSDK within your app, XCode 7.0 minimum is required.
 
 See : [[XCode Integration|XCode-Integration]]
