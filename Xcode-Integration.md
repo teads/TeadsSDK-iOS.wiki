@@ -1,4 +1,4 @@
-Note the TeadsSDK is targeted to run on devices with iOS 6.0 or newer.
+Note the TeadsSDK is targeted to run on devices with iOS 7.0 or newer.
 
 ##Incorporate the Teads iOS SDK##
 
