@@ -91,6 +91,19 @@ For further informations about inRead and TeadsNativeVideo integration, you can 
 
 ### Particular integrations
 
+#### Setting webview delegate
+
+For some reason if you are setting the webview delegate, this must be made before instantiating your inRead
+
+```objective-c
+//setting webview delegate before initInBoardWithPlacementId
+self.webView.delegate = self;
+...
+
+// Once webview.delegate has been set : create the teadsInRead with a PLACEMENT_ID, a PlaceHolder Text, an UIWebView, a rootViewController and a delegate
+self.teadsInRead = [[TeadsNativeVideo alloc] initInReadWithPlacementId:@"YOUR_PLACEMENT_ID" placeholderText:@"YOUR_PLACEHOLDER" uiWebView:self.webView rootViewController:self delegate:self]; 
+
+  ```
 #### Embedded WebView
 
 For some reason you may have embedded your WebView in another scrollable element (ScrollView, TableView).
