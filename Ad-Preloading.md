@@ -91,12 +91,12 @@ Just init your fullscreen video with your Placement ID _(read [[Interstitial|Int
 
 If you preloaded a fullscreen video ad with TeadsAdFactory providing this Placement ID and you want to use it : **call `loadFromFactory` <u>instead</u> of `load`** method of your fullscreen video when needed, and call normally `show` method to display ad.
 
-E.g. for inSwipe : 
+E.g. for inFlow : 
 ```objective-c 
-self.teadsInSwipe = [[TeadsNativeVideo alloc] initInSwipeWithPlacementId:@"YOUR_PLACEMENT_ID" pageViewController:self insertionIndex:1 currentIndex:0 delegate:self];
+self.teadsInFlow = [[TeadsNativeVideo alloc] initInFlowWithPlacementId:pid rootViewController:self delegate:self];
 .
 .
-[self.teadsInSwipe loadFromFactory];
+[self.teadsInFlow loadFromFactory];
 ```
 
 Your fullscreen video will still receive Interstitial Delegate Callbacks.
