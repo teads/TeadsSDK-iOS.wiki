@@ -11,7 +11,7 @@
 
 ####Allocate and load a native video
 
-The allocation of an inRead, inBoard, inFlow or inSwipe should be in `viewDidLoad`, and the `load` call should be placed in `viewDidAppear`
+The allocation of an inRead, inBoard or inFlow should be in `viewDidLoad`, and the `load` call should be placed in `viewDidAppear`
 
 _E.g. inRead implementation in a scrollview_
 
