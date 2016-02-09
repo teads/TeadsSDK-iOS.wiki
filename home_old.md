@@ -1,5 +1,6 @@
 # Teads SDK V2 Documentation has moved to [mobile.teads.tv/sdk/documentation](http://mobile.teads.tv/sdk/documentation/)
-_Following documentation is left for historical purpose._
+_Following documentation is left for historical purpose._  
+
 -------
 
 # Teads iOS SDK: Integration guide
