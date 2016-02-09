@@ -3,7 +3,7 @@ _Following documentation is left for historical purpose._
 
 -------
 
-# Teads iOS SDK: Integration guide
+### Teads iOS SDK: Integration guide
 
 ### [[Introduction|Introduction]]
   - [[Minimum OS supported|Minimum-OS-supported]]
