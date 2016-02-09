@@ -1,3 +1,7 @@
+# Teads SDK V2 Documentation has moved to [mobile.teads.tv/sdk/documentation](http://mobile.teads.tv/sdk/documentation/)
+_Following documentation is left for historical purpose._
+
+
 **[[Introduction|Introduction]]**
   - [[Minimum OS Supported|Minimum-OS-Supported]]
   - [[Placement ID(s) Registration|Placement-IDs-Registration]]
